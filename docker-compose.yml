@@ -1,0 +1,29 @@
+services:
+  app:
+    build: .
+    container_name: devops-node-app
+    ports:
+      - "3000:3000"
+    environment:
+      MONGO_URI: mongodb://mongo:27017/devopsdb
+    depends_on:
+      - mongo
+    networks:
+      - devops-network
+
+  mongo:
+    image: mongo:7
+    container_name: devops-mongodb
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+    networks:
+      - devops-network
+
+volumes:
+  mongo-data:
+
+networks:
+  devops-network:
+    driver: bridge

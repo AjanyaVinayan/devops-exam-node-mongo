@@ -1,0 +1,14 @@
+{
+  "name": "devops-exam-app",
+  "version": "1.0.0",
+  "description": "Node.js application with MongoDB using Docker Compose",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "mongoose": "^8.18.0"
+  }
+}
